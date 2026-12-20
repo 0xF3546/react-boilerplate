@@ -6,7 +6,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.0.6",
     "@tanstack/react-query": "^5.80.7",
-    "axios": "^1.7.7",
+    "axios": "^1.20.0",
     "babel-plugin-react-compiler": "^19.1.0-rc.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@7nohe/openapi-react-query-codegen": "^2.0.0-beta.3",
-    "@hey-api/openapi-ts": "^0.73.0",
+    "@hey-api/openapi-ts": "^0.97.3",
     "@eslint/js": "^9.19.0",
     "@types/node": "^18.19.70",
     "@types/react": "^19.0.8",
@@ -56,5 +56,31 @@
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.22.0",
     "vite": "^6.4.6"
+  },
+  "overrides": {
+    "form-data": "4.0.6",
+    "handlebars": "4.7.10",
+    "tar": "8.0.2",
+    "react-router": "7.18.3",
+    "cross-spawn": "7.1.1",
+    "@remix-run/router": "1.23.3",
+    "brace-expansion": "2.1.7",
+    "minimatch": "11.0.8",
+    "js-yaml": "4.3.2",
+    "glob": "14.0.6",
+    "browserslist": "4.28.7",
+    "flatted": "3.4.2",
+    "lodash": "4.18.0",
+    "picomatch": "2.3.2",
+    "defu": "6.1.5",
+    "follow-redirects": "1.16.0",
+    "postcss-selector-parser": "6.1.5",
+    "semver": "7.8.6",
+    "@babel/core": "7.29.6",
+    "@babel/helpers": "7.26.10",
+    "@eslint/plugin-kit": "0.3.4",
+    "@humanfs/node": "0.16.8",
+    "ajv": "6.14.0",
+    "yaml": "2.8.3"
   }
 }
