@@ -1,0 +1,14 @@
+# Von arxaro erzeugt: wöchentliche Update-Vorschläge als Pull Request
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      kleine-updates:
+        update-types: ["minor", "patch"]
