@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import { client } from "../generated/api/requests";
+import { client } from "../generated/api/requests/client.gen";
 
 client.setConfig({
     baseUrl: "https://localhost:44313",

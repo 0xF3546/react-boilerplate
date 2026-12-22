@@ -5,7 +5,6 @@ export default defineConfig({
     input: 'public/api.json',
     output: {
         path: 'src/generated/api',
-        lint: 'eslint',
         format: 'prettier'
     },
     types: {
