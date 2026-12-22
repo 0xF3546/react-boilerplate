@@ -37,6 +37,7 @@ export default function RegisterPage() {
                 onChange={(e) => handleChange(e, setForm)}
             />
             <input
+                type="password"
                 value={form.password}
                 name="password"
                 onChange={(e) => handleChange(e, setForm)}
