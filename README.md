@@ -20,7 +20,7 @@ A lightweight and modular React boilerplate to kickstart your web projects with 
 
 ## Prerequisites
 
-- Node.js (>= 18.x)
+- Node.js (>= 22.18)
 - npm (>= 9.x) or Yarn/Pnpm
 
 ## Getting Started
