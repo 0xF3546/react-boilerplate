@@ -24,9 +24,22 @@ export const useAuth = () => {
   return context;
 };
 
+function readStoredUser(): IUser | null {
+  const storedUser = localStorage.getItem("user");
+  if (!storedUser) return null;
+  try {
+    return JSON.parse(storedUser);
+  } catch (error) {
+    // Otherwise the app would crash on every start until the user clears the browser storage
+    console.error("Stored user is not readable, please log in again:", error);
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    return null;
+  }
+}
+
 export function AuthProvider({ children }: IAuthProvider) {
-  const lStore: any = localStorage.getItem("user");
-  const [currentUser, setCurrentUser] = useState<IUser | null>(JSON.parse(lStore));
+  const [currentUser, setCurrentUser] = useState<IUser | null>(readStoredUser);
 
   useEffect(() => {
     localStorage.setItem("user", JSON.stringify(currentUser));
@@ -34,7 +47,6 @@ export function AuthProvider({ children }: IAuthProvider) {
 
   async function login(user: any) {
     const res = await authService.login(user);
-    if (!res) return;
     const searchParams = new URLSearchParams(window.location.search);
     const redirectUrl = searchParams.get("redirect") || "/";
     setCurrentUser(res.user);
@@ -44,7 +56,6 @@ export function AuthProvider({ children }: IAuthProvider) {
 
   async function register(user: any) {
     const res = await authService.register(user);
-    if (!res) return;
     setCurrentUser(res.user);
     localStorage.setItem("token", res.token);
     window.location.href = "/";

@@ -13,14 +13,11 @@ export default function RegisterPage() {
         try {
             e.preventDefault();
             setLoading(true);
+            setErrorMessage('');
             await register(form);
         } catch (err: any) {
             console.error(err);
-            if (err.response) {
-                setErrorMessage(err.response.data.error);
-            } else {
-                setErrorMessage(err.message);
-            }
+            setErrorMessage(err.response?.data?.error ?? err.message);
         } finally {
             setLoading(false);
         }

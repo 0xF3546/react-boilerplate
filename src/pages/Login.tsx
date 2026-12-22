@@ -13,14 +13,11 @@ export default function LoginPage() {
         try {
             e.preventDefault();
             setLoading(true);
+            setErrorMessage('');
             await login(form);
         } catch (err: any) {
             console.error(err);
-            if (err.response) {
-                setErrorMessage(err.response.data.error);
-            } else {
-                setErrorMessage(err.message);
-            }
+            setErrorMessage(err.response?.data?.error ?? err.message);
         } finally {
             setLoading(false);
         }
