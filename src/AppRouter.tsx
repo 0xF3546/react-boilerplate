@@ -59,7 +59,7 @@ export default function AppRouter(): JSX.Element {
         key={`layout-${i}`}
         element={
           routes.some(route => route.auth) ? (
-            <AuthRoutes redirectTo="/auth/login">
+            <AuthRoutes redirectTo={AppRoutes.LOGIN.path}>
               {layout}
             </AuthRoutes>
           ) : (
@@ -81,7 +81,7 @@ export default function AppRouter(): JSX.Element {
   );
 }
 
-const AuthRoutes = ({ redirectTo = "/auth/login", children }: IFunctionRoute & { children?: React.ReactNode }) => {
+const AuthRoutes = ({ redirectTo = AppRoutes.LOGIN.path, children }: IFunctionRoute & { children?: React.ReactNode }) => {
   const { currentUser } = useAuth();
   return currentUser ? <>{children ? children : <Outlet />}</> : <Navigate to={redirectTo} replace />;
 };
