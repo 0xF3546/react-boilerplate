@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import authService from "../services/authService";
 import { IUser } from "../types/IUser";
+import { getSafeRedirect } from "../utils/redirect";
 
 interface IAuthProvider {
   children: React.ReactNode;
@@ -48,7 +49,7 @@ export function AuthProvider({ children }: IAuthProvider) {
   async function login(user: any) {
     const res = await authService.login(user);
     const searchParams = new URLSearchParams(window.location.search);
-    const redirectUrl = searchParams.get("redirect") || "/";
+    const redirectUrl = getSafeRedirect(searchParams.get("redirect"));
     setCurrentUser(res.user);
     localStorage.setItem("token", res.token);
     window.location.href = redirectUrl;
